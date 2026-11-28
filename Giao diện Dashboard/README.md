@@ -1,4 +1,4 @@
-# Minh Companion
+# Tien Companion
 
 Ứng dụng React/Vite kết nối hai model Ollama chạy cục bộ:
 
