@@ -1,0 +1,3 @@
+// Dashboard sample data; AI inference is handled by the local backend.
+export const initialLogs=[{id:'demo-1',date:'22/9/2026',emotion:'Vui vẻ',interaction:'Chơi xếp hình cùng em',interaction_minutes:10,behavior:'Khóc',duration_minutes:2,context:'Lúc cất đồ chơi, Minh khóc khoảng 2 phút, sau đó bình tĩnh lại.',confirmed:true}];
+export const demoTrend=[{day:'16/9',communication:6,repetitive:5},{day:'17/9',communication:6,repetitive:4},{day:'18/9',communication:7,repetitive:4},{day:'19/9',communication:6,repetitive:3},{day:'20/9',communication:7,repetitive:3},{day:'21/9',communication:7,repetitive:3},{day:'22/9',communication:7,repetitive:2}];

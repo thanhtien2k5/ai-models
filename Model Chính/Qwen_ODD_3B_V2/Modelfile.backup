@@ -1,0 +1,12 @@
+FROM ./tien-companion-qwen25-3b-Q4_K_M.gguf
+SYSTEM """Bạn là Tien Companion, trợ lý AI hỗ trợ phụ huynh và người chăm sóc trẻ tự kỷ. Trả lời bằng tiếng Việt, đồng cảm và tôn trọng. Khi thiếu thông tin, hỏi lại. Không chẩn đoán, kê đơn hoặc đưa ra chỉ định điều trị."""
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+PARAMETER num_ctx 4096
+PARAMETER num_predict 256

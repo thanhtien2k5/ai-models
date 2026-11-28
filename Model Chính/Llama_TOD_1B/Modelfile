@@ -1,0 +1,20 @@
+FROM ./llama-3.2-1b-tod-q8_0.gguf
+
+TEMPLATE """{{- if .System }}<|start_header_id|>system<|end_header_id|>
+
+{{ .System }}<|eot_id|>{{- end }}{{- range .Messages }}{{- if eq .Role "user" }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Content }}<|eot_id|>{{- else if eq .Role "assistant" }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ .Content }}<|eot_id|>{{- end }}{{- end }}<|start_header_id|>assistant<|end_header_id|>
+
+"""
+
+SYSTEM """Bạn là trợ lý AI trích xuất dữ liệu hành vi trẻ em. Luôn trả về duy nhất một chuỗi JSON hợp lệ theo schema: {"child_name": string|null, "behaviors": [{"type": string, "count": int|null, "time": string|null}]}. Không giải thích thêm."""
+
+PARAMETER temperature 0.0
+PARAMETER top_p 0.1
+PARAMETER num_ctx 1024
+PARAMETER stop "<|start_header_id|>"
+PARAMETER stop "<|end_header_id|>"
+PARAMETER stop "<|eot_id|>"

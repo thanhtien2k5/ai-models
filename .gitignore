@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+unsloth_compiled_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Local model weights (too large for GitHub)
+*.gguf
+*.onnx
+*.ckpt
+model_gguf_tod/
+output_tod/
+
+# Training optimizer states (large, not needed to reload LoRA)
+**/checkpoints/
+*.pt
+*.pth
+*.bin
+
+# Secrets and OS
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
