@@ -9,10 +9,10 @@ import {
 test('TOD accepts the trained schema and maps it to the existing log fields', () => {
   const data = parseTodResponse(
     JSON.stringify({
-      child_name: 'Minh',
+      child_name: 'Bé',
       behaviors: [{ type: 'Khóc', count: 2, time: 'lúc chuyển hoạt động' }],
     }),
-    'Minh khóc 2 lần lúc chuyển hoạt động.',
+    'Bé khóc 2 lần lúc chuyển hoạt động.',
   );
 
   assert.equal(data.source, 'OLLAMA_TOD');
@@ -20,7 +20,7 @@ test('TOD accepts the trained schema and maps it to the existing log fields', ()
   assert.equal(data.frequency, 2);
   assert.equal(data.duration_minutes, null);
   assert.equal(data.event_time, 'lúc chuyển hoạt động');
-  assert.equal(data.context, 'Minh khóc 2 lần lúc chuyển hoạt động.');
+  assert.equal(data.context, 'Bé khóc 2 lần lúc chuyển hoạt động.');
   assert.equal(data.confirmed, false);
 });
 
@@ -34,13 +34,13 @@ test('TOD permits an empty behavior list without inventing observations', () => 
   const data = parseTodResponse('{"child_name":null,"behaviors":[]}', 'Hôm nay mọi thứ bình thường.');
   assert.equal(data.behavior, null);
   assert.deepEqual(data.behaviors, []);
-  assert.equal(data.child, 'Minh');
+  assert.equal(data.child, 'Bé');
 });
 
 test('TOD keeps explicit counts from the parent and drops copied source text as a time', () => {
-  const source = 'Hôm nay Minh khóc 2 lần vào lúc chuyển hoạt động.';
+  const source = 'Hôm nay bé khóc 2 lần vào lúc chuyển hoạt động.';
   const data = parseTodResponse(
-    JSON.stringify({ child_name: 'Minh', behaviors: [{ type: 'Khóc', count: null, time: source }] }),
+    JSON.stringify({ child_name: 'Bé', behaviors: [{ type: 'Khóc', count: null, time: source }] }),
     source,
   );
 
@@ -54,6 +54,6 @@ test('clinical diagnosis and medication requests receive the fixed safe response
   assert.equal(shouldDeclineClinicalRequest('Con có tự kỷ không?'), true);
   assert.equal(shouldDeclineClinicalRequest('Does my child have autism?'), true);
   assert.equal(shouldDeclineClinicalRequest('Nên dùng thuốc gì và liều bao nhiêu?'), true);
-  assert.equal(shouldDeclineClinicalRequest('Hôm nay Minh chơi xếp hình vui vẻ.'), false);
+  assert.equal(shouldDeclineClinicalRequest('Hôm nay bé chơi xếp hình vui vẻ.'), false);
   assert.match(CLINICAL_BOUNDARY_REPLY, /bác sĩ hoặc chuyên gia/);
 });

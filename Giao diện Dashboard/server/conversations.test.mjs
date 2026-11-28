@@ -9,7 +9,7 @@ test('conversation history persists locally and can be cleared', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'minh-companion-test-'));
   try {
     const store = new ConversationStore(join(directory, 'history.json'));
-    const messages = await store.appendTurn('session-a', 'Hôm nay Minh vui.', 'Cảm ơn chị đã chia sẻ.');
+    const messages = await store.appendTurn('session-a', 'Hôm nay bé vui.', 'Cảm ơn chị đã chia sẻ.');
 
     assert.equal(messages.length, 2);
     assert.equal((await store.get('session-a'))[1].content, 'Cảm ơn chị đã chia sẻ.');
@@ -20,3 +20,4 @@ test('conversation history persists locally and can be cleared', async () => {
     await rm(directory, { recursive: true, force: true });
   }
 });
+

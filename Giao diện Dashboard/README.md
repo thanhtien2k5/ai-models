@@ -30,17 +30,17 @@ $env:OLLAMA_BASE_URL = "http://127.0.0.1:11434"
 
 ## Khởi động
 
-Mở PowerShell tại `D:\AI_Models\Dashboard`. Chạy backend trong terminal thứ nhất:
+Mở PowerShell tại `D:\AI_Models\Giao diện Dashboard`. Chạy backend trong terminal thứ nhất:
 
 ```powershell
-cd D:\AI_Models\Dashboard
+cd "D:\AI_Models\Giao diện Dashboard"
 npm run backend
 ```
 
 Chạy frontend trong terminal thứ hai:
 
 ```powershell
-cd D:\AI_Models\Dashboard
+cd "D:\AI_Models\Giao diện Dashboard"
 npm run dev
 ```
 
@@ -49,7 +49,7 @@ Mở URL Vite hiển thị (mặc định `http://127.0.0.1:5173`). Backend ch�
 ## Kiểm thử
 
 ```powershell
-cd D:\AI_Models\Dashboard
+cd "D:\AI_Models\Giao diện Dashboard"
 npm test
 npm run build
 ```
